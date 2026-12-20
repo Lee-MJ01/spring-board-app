@@ -10,12 +10,14 @@ server:
   servlet:
     context-path: /sboard
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: sboard
     version: ${version}
   datasource:
     driver-class-name: oracle.jdbc.driver.OracleDriver
-    password: ***REMOVED***
+    password: ${DB_PASSWORD}
     url: jdbc:oracle:thin:@//43.202.165.0:1522/XE
     username: sboard
   devtools:
@@ -34,8 +36,8 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 587
-    username: ***REMOVED***
-    password: ***REMOVED***
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
@@ -50,7 +52,7 @@ spring:
   security:
     user:
       name: user
-      password: ***REMOVED***
+      password: ${ADMIN_PASSWORD}
       roles: ADMIN
 
   servlet:
